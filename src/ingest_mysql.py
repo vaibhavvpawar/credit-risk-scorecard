@@ -7,6 +7,9 @@ from pathlib import Path
 from typing import Any
 
 import mysql.connector
+from mysql.connector.abstracts import MySQLConnectionAbstract
+from mysql.connector.pooling import PooledMySQLConnection
+
 import pandas as pd
 from dotenv import load_dotenv
 
@@ -95,7 +98,7 @@ def _normalize_chunk(df: pd.DataFrame) -> list[tuple[Any, ...]]:
     return rows
 
 
-def get_connection() -> mysql.connector.MySQLConnection:
+def get_connection() -> PooledMySQLConnection | MySQLConnectionAbstract:
     load_dotenv()
     return mysql.connector.connect(
         host=os.getenv("MYSQL_HOST", "127.0.0.1"),
