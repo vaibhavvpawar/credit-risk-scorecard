@@ -1,27 +1,9 @@
 [project]
 name = "credit-risk-scorecard"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
-authors = [
-    { name = "Vaibhav Pawar", email = "vaibhavpawar1973@gmail.com" }
-]
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
-    "ipykernel>=7.4.0",
-    "lightgbm>=4.7.0",
-    "numpy>=2.5.5",
+    "mysql-connector-python>=26.10.0",
     "pandas>=3.1.2",
-    "pymysql>=1.2.4",
     "python-dotenv>=1.2.4",
-    "scikit-learn>=1.9.1",
-    "shap>=0.54.1",
-    "sqlalchemy>=2.1.9",
 ]
-
-[project.scripts]
-credit-risk-scorecard = "credit_risk_scorecard:main"
-
-[build-system]
-requires = ["uv_build>=0.13.9,<0.14.0"]
-build-backend = "uv_build"

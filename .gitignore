@@ -1,6 +1,23 @@
-.venv/
+# Python
 __pycache__/
+.pytest_cache/
 *.py[cod]
 .ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
 data/
+
+# Virtual environment
+.venv/
+
+# Environment variables
 .env
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
