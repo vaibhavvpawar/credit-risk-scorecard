@@ -66,7 +66,7 @@ def _build_xgb_classifier(
     subsample: float = 0.8,
     colsample_bytree: float = 0.8,
     reg_lambda: float = 1.0,
-    random_state: int = 42,
+    random_state: int = 852,
     n_jobs: int = -1,
 ) -> XGBClassifier:
     return XGBClassifier(
@@ -89,7 +89,7 @@ class XGBChallengerModel:
     features: tuple[str, ...]
     raw_model: XGBClassifier
     calibrator: CalibratedClassifierCV
-    random_state: int = 42
+    random_state: int = 852
 
     def predict_proba(self, df: pd.DataFrame) -> np.ndarray:
         """Return calibrated default probabilities (shape: [n_rows, 2])."""
@@ -175,7 +175,7 @@ def run_stratified_cv_comparison(
 
         # 1. Calibrated Logistic Regression baseline on WoE features.
         woe = WoEEncoder(features=features, n_bins=n_bins).fit(x_fit, y_fit)
-        lr = LogisticRegression(C=1.0, max_iter=1000, solver="lbfgs", random_state=fold_seed)
+        lr = LogisticRegression(alpha=1.0, max_iter=1000, solver="lbfgs", random_state=fold_seed)
         lr.fit(woe.transform(x_fit).to_numpy(dtype=float), y_fit.to_numpy(dtype=int))
 
         lr_cal = CalibratedClassifierCV(
@@ -225,7 +225,7 @@ def train_final_xgb_challenger(
     n_estimators: int = 200,
     max_depth: int = 4,
     learning_rate: float = 0.05,
-    random_state: int = 42,
+    random_state: int = 852,
     n_jobs: int = -1,
 ) -> tuple[XGBChallengerModel, dict[str, ScorecardMetrics]]:
     """Train final held-out-calibrated XGBoost challenger for SHAP and fairness slicing."""

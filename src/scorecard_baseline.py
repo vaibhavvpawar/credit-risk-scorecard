@@ -119,7 +119,7 @@ def train_calibrated_baseline(
     x_fit_woe = woe_encoder.transform(x_fit).to_numpy(dtype=float)
 
     base_lr = LogisticRegression(
-        C=1.0,
+        alpha=1.0,
         max_iter=1000,
         solver="lbfgs",
         random_state=random_state,
