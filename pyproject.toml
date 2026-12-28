@@ -11,5 +11,6 @@ dependencies = [
     "python-dotenv>=1.2.4",
     "scikit-learn>=1.10.0",
     "shap>=0.54.1",
+    "tiktoken>=0.14.0",
     "xgboost>=3.5.0",
 ]
